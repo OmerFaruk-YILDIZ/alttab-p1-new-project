@@ -12,7 +12,7 @@ export default async function HomePage() {
     <>
       <section className="hero">
         <h1>Etkinlikler</h1>
-        <p>Yeni insanlarla tanış, yerini ayır ve eğlenceye katıl!</p>
+        <p>Bu hafta neler var? Bir etkinlik seç, yerini ayır.</p>
       </section>
       {events.length === 0 ? (
         <p className="empty-state muted">Henüz etkinlik yok.</p>
@@ -29,7 +29,7 @@ export default async function HomePage() {
                 <h2>
                   <Link href={`/events/${event.id}`}>{event.title}</Link>
                 </h2>
-                <p className="event-meta">📍 {event.location}</p>
+                <p className="event-meta">{event.location}</p>
                 <div className="capacity-label">
                   <span>Kayıtlı / Kontenjan</span>
                   <span>

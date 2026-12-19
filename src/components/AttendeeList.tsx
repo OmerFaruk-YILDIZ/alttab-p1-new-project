@@ -66,7 +66,7 @@ function CancelCell({ registration }: { registration: Registration }) {
 function CheckInCell({ registration }: { registration: Registration }) {
   const { id, eventId, checkedInAt } = registration;
   if (checkedInAt) {
-    return <span className="badge-done">✓ {formatTime(checkedInAt)}</span>;
+    return <span className="badge-done">{formatTime(checkedInAt)}</span>;
   }
 
   return (
