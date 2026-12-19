@@ -17,7 +17,10 @@ function registrationErrors(fields: Record<string, unknown>): string[] {
 
 describe("etkinlik doğrulama", () => {
   test("geçerli etkinlik kabul edilir", () => {
-    expect(validateEvent(validEvent)).toEqual({ ok: true, value: validEvent });
+    expect(validateEvent(validEvent)).toEqual({
+      ok: true,
+      value: { ...validEvent, description: null },
+    });
   });
 
   test("formdan metin olarak gelen kontenjan sayıya çevrilir", () => {
@@ -64,6 +67,25 @@ describe("etkinlik doğrulama", () => {
         expect(dateErrors(date)).toEqual([]);
       },
     );
+  });
+
+  test("açıklama boş bırakılabilir ve null olur", () => {
+    for (const description of [undefined, "", "   "]) {
+      const result = validateEvent({ ...validEvent, description });
+      expect(result).toMatchObject({ ok: true, value: { description: null } });
+    }
+  });
+
+  test("500 karakterlik açıklama kabul edilir", () => {
+    const description = "a".repeat(500);
+    expect(eventErrors({ description })).toEqual([]);
+  });
+
+  test("500 karakterden uzun açıklama reddedilir", () => {
+    const description = "a".repeat(501);
+    expect(eventErrors({ description })).toEqual([
+      "Açıklama en fazla 500 karakter olabilir.",
+    ]);
   });
 
   test("kontenjan 1 olabilir", () => {
