@@ -45,6 +45,27 @@ describe("etkinlik doğrulama", () => {
     },
   );
 
+  describe("geçmiş tarih kuralı", () => {
+    const today = "2030-05-20";
+    const dateErrors = (date: string) => {
+      const result = validateEvent({ ...validEvent, date }, today);
+      return result.ok ? [] : result.errors;
+    };
+
+    test("geçmiş tarih reddedilir", () => {
+      expect(dateErrors("2030-05-19")).toEqual([
+        "Etkinlik tarihi bugünden önce olamaz.",
+      ]);
+    });
+
+    test.each(["2030-05-20", "2030-05-21", "2031-01-01"])(
+      "bugün ve sonrası kabul edilir: %s",
+      (date) => {
+        expect(dateErrors(date)).toEqual([]);
+      },
+    );
+  });
+
   test("kontenjan 1 olabilir", () => {
     expect(eventErrors({ capacity: 1 })).toEqual([]);
   });
