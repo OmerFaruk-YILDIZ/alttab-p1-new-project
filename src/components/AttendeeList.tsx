@@ -26,7 +26,17 @@ export function AttendeeList({
         <tbody>
           {registrations.map((registration) => (
             <tr key={registration.id}>
-              <td>{registration.fullName}</td>
+              <td>
+                <span className="attendee">
+                  <span className="avatar" aria-hidden="true">
+                    {registration.fullName
+                      .trim()
+                      .charAt(0)
+                      .toLocaleUpperCase("tr-TR")}
+                  </span>
+                  {registration.fullName}
+                </span>
+              </td>
               <td>{registration.email}</td>
               <td>
                 <CheckInCell registration={registration} />
@@ -48,14 +58,16 @@ function CancelCell({ registration }: { registration: Registration }) {
 
   return (
     <form action={cancelRegistrationAction.bind(null, eventId, id)}>
-      <button className="button">İptal et</button>
+      <button className="button button-cancel">İptal et</button>
     </form>
   );
 }
 
 function CheckInCell({ registration }: { registration: Registration }) {
   const { id, eventId, checkedInAt } = registration;
-  if (checkedInAt) return formatTime(checkedInAt);
+  if (checkedInAt) {
+    return <span className="badge-done">✓ {formatTime(checkedInAt)}</span>;
+  }
 
   return (
     <form action={checkInAction.bind(null, eventId, id)}>

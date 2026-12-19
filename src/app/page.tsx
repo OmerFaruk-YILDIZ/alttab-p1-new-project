@@ -1,4 +1,4 @@
-// Ana sayfa: tarihe göre sıralı etkinlik listesi.
+// Ana sayfa: tarihe göre sıralı etkinlik kartları.
 import Link from "next/link";
 import { connection } from "next/server";
 import { formatDate } from "@/lib/format";
@@ -10,35 +10,41 @@ export default async function HomePage() {
 
   return (
     <>
-      <h1>Etkinlikler</h1>
+      <section className="hero">
+        <h1>Etkinlikler</h1>
+        <p>Yeni insanlarla tanış, yerini ayır ve eğlenceye katıl!</p>
+      </section>
       {events.length === 0 ? (
-        <p className="muted">Henüz etkinlik yok.</p>
+        <p className="empty-state muted">Henüz etkinlik yok.</p>
       ) : (
-        <div className="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>Başlık</th>
-                <th>Tarih</th>
-                <th>Yer</th>
-                <th>Kayıtlı / Kontenjan</th>
-              </tr>
-            </thead>
-            <tbody>
-              {events.map((event) => (
-                <tr key={event.id}>
-                  <td>
-                    <Link href={`/events/${event.id}`}>{event.title}</Link>
-                  </td>
-                  <td>{formatDate(event.date)}</td>
-                  <td>{event.location}</td>
-                  <td>
+        <div className="event-grid">
+          {events.map((event) => {
+            const percent = Math.min(
+              100,
+              Math.round((event.registeredCount / event.capacity) * 100),
+            );
+            return (
+              <article key={event.id} className="event-card">
+                <span className="chip">{formatDate(event.date)}</span>
+                <h2>
+                  <Link href={`/events/${event.id}`}>{event.title}</Link>
+                </h2>
+                <p className="event-meta">📍 {event.location}</p>
+                <div className="capacity-label">
+                  <span>Kayıtlı / Kontenjan</span>
+                  <span>
                     {event.registeredCount} / {event.capacity}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </span>
+                </div>
+                <div className="progress" aria-hidden="true">
+                  <div
+                    className="progress-bar"
+                    style={{ width: `${percent}%` }}
+                  />
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
     </>
