@@ -10,6 +10,8 @@ const EVENTS = [
     inDays: 0,
     location: "İstanbul",
     capacity: 20,
+    description:
+      "Yapay zekayı sıfırdan öğrenmek isteyenler için uygulamalı, bir günlük atölye.",
     registered: 12,
     checkedIn: 5,
   },

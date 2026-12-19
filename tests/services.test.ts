@@ -39,6 +39,19 @@ describe("etkinlikler", () => {
   });
 });
 
+describe("etkinlik açıklaması", () => {
+  test("açıklamalı etkinlik açıklamayı saklar", () => {
+    const event = addEvent({ description: "Kısa bir açıklama" });
+    const detail = unwrap(getEventDetail(event.id));
+    expect(detail.event.description).toBe("Kısa bir açıklama");
+  });
+
+  test("açıklamasız etkinlikte açıklama null olur", () => {
+    const event = addEvent();
+    expect(unwrap(getEventDetail(event.id)).event.description).toBeNull();
+  });
+});
+
 describe("katılımcı kaydı", () => {
   test("kayıt etkinliğin katılımcı listesine eklenir", () => {
     const event = addEvent();

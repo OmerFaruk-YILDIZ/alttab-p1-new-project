@@ -5,6 +5,7 @@ import type { EventInput, Failure, RegistrationInput, Result } from "./types";
 export type RawInput = Record<string, unknown>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_DESCRIPTION_LENGTH = 500;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 export function validateEvent(
@@ -15,6 +16,7 @@ export function validateEvent(
   const date = toText(raw.date);
   const location = toText(raw.location);
   const capacity = toNumber(raw.capacity);
+  const description = toText(raw.description);
   const errors: string[] = [];
 
   if (title === "") errors.push("Başlık boş olamaz.");
@@ -27,9 +29,23 @@ export function validateEvent(
   if (!Number.isSafeInteger(capacity) || capacity < 1) {
     errors.push("Kontenjan 1 veya daha büyük bir tam sayı olmalı.");
   }
+  if (description.length > MAX_DESCRIPTION_LENGTH) {
+    errors.push(
+      `Açıklama en fazla ${MAX_DESCRIPTION_LENGTH} karakter olabilir.`,
+    );
+  }
 
   if (errors.length > 0) return invalid(errors);
-  return { ok: true, value: { title, date, location, capacity } };
+  return {
+    ok: true,
+    value: {
+      title,
+      date,
+      location,
+      capacity,
+      description: description === "" ? null : description,
+    },
+  };
 }
 
 export function validateRegistration(raw: RawInput): Result<RegistrationInput> {
